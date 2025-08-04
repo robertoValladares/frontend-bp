@@ -1,0 +1,9 @@
+<div class="dropdown" (click)="toggleMenu($event)" tabindex="0">
+    <button class="menu-trigger">⋮</button>
+    @if(open) { 
+        <ul class="dropdown-content">
+            <li (click)="onEdit()">Editar</li>
+            <li (click)="onDelete()">Eliminar</li>
+        </ul>
+    }
+</div>

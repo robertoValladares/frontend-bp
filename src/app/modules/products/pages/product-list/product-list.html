@@ -1,0 +1,92 @@
+<div class="container mt-5">
+  <div class="d-flex justify-between align-center mb-3">
+    <div class="d-flex align-center">
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+          placeholder="Buscar productos..."
+          class="form-input"
+          style="min-width: 300px;"
+        />
+      </div>
+      
+      <button (click)="goToCreate()" class="btn btn-primary">
+        + Agregar
+      </button>
+  </div>
+  <div class="card">
+    <div class="card-header d-flex justify-between align-center">
+    </div>
+
+    @if(loading) {
+      <div style="overflow-x: auto; overflow-y: visible;">
+        <app-skeleton-loader></app-skeleton-loader>
+      </div>
+    } @else if(error) {
+      <div class="error">
+        <p>{{ error }}</p>
+      </div>
+    } @else {   
+      <div>
+        @if(filteredProducts.length === 0) {
+          <div class="text-center p-3">
+            <p>No hay productos disponibles.</p>
+          </div>
+        } @else {
+          <div style="overflow-x: auto;">
+            @if(paginatedProducts.length > 0) {
+              <table class="table mb-5 mobile-table">
+                <thead>
+                  <tr>
+                    <th>Logo</th>
+                    <th>Nombre del Producto</th>
+                    <th>Descripción <div class="tooltip">ⓘ<span class="tooltiptext">Tooltip text</span></div></th>
+                    <th>Fecha de Liberación <div class="tooltip">ⓘ<span class="tooltiptext">Tooltip text</span></div></th>
+                    <th>Fecha de Reestructuración <div class="tooltip">ⓘ<span class="tooltiptext">Tooltip text</span></div></th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for(product of paginatedProducts; track product.id) {
+                    <tr>
+                      <td>
+                        <img [src]="product.logo" alt="{{ product.name }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;" />
+                      </td>
+                      <td><strong>{{ product.name }}</strong></td>
+                      <td>{{ product.description }}</td>
+                      <td>{{ product.date_release | date:'dd/MM/yyyy' }}</td>
+                      <td>{{ product.date_revision | date:'dd/MM/yyyy' }}</td>
+                      <td>
+                        <app-product-menu
+                          [product]="product"
+                          (edit)="goToEdit($event)"
+                          (delete)="openDeleteModal($event)">
+                        </app-product-menu>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </div>
+          <app-pagination
+            class="d-flex justify-end mt-3"
+            [totalItems]="filteredProducts.length"
+            [pageSize]="pageSize"
+            [currentPage]="currentPage"
+            (pageSizeChange)="changePageSize($event)"
+            (pageChange)="currentPage = $event">
+          </app-pagination>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<app-confirm-modal
+  #deleteModal
+  [message]="'¿Estás seguro de eliminar el producto ' + selectedProduct?.name + '?'"
+  (confirm)="confirmDelete()">
+</app-confirm-modal>
+  

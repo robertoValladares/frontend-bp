@@ -1,0 +1,14 @@
+<div class="pagination-controls">
+    <label for="pageSize">Mostrar:</label>
+    <select id="pageSize" [value]="pageSize" (change)="changePageSize($event)">
+      <option [value]="1">1</option>
+      <option [value]="5">5</option>
+      <option [value]="10">10</option>
+      <option [value]="20">20</option>
+    </select>
+  
+    <span>Mostrando {{ pageSize }} de {{ totalItems }}</span>
+  
+    <button class="btn btn-primary" (click)="previous()" [disabled]="currentPage === 1">Anterior</button>
+    <button class="btn btn-secondary" (click)="next()" [disabled]="currentPage === totalPages">Siguiente</button>
+</div>

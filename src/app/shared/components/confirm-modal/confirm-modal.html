@@ -1,0 +1,17 @@
+<!-- <div id="myModal" class="modal">
+    Modal content
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <p>Some text in the Modal..</p>
+    </div>
+
+</div> -->
+
+<dialog #dialog class="p-3 text-center">
+    <p>{{ message }}</p>
+    <div class="mt-5">
+        <button class="btn btn-secondary mr-3" (click)="onCancel()">Cancelar</button>
+        <button class="btn btn-primary" (click)="onConfirm()">Eliminar</button>
+    </div>
+</dialog>
+  

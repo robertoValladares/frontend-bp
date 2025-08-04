@@ -1,0 +1,40 @@
+<!-- <div class="skeleton-card">
+    <div class="skeleton skeleton-avatar"></div>
+    <div class="skeleton skeleton-line w-80"></div>
+    <div class="skeleton skeleton-line w-60"></div>
+</div> -->
+
+
+<table class="table">
+    <thead>
+      <tr>
+        <th>Logo</th>
+        <th>Nombre del Producto</th>
+        <th>Descripción</th>
+        <th>Fecha de Liberación</th>
+        <th>Fecha de Reestructuración</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+    @for(item of [1,2,3,4,5]; track item) {
+        <tr>
+            <td>
+                <div class="skeleton skeleton-logo"></div>
+            </td>
+            <td>
+                <div class="skeleton skeleton-line"></div>
+            </td>
+            <td>
+                <div class="skeleton skeleton-line"></div>
+            </td>   
+            <td>
+                <div class="skeleton skeleton-line"></div>
+            </td>
+            <td>
+                <div class="skeleton skeleton-line"></div>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

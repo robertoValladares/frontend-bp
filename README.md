@@ -1,59 +1,87 @@
-# FrontendBp
+# Frontend BP - Gestión de Productos
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.4.
+Aplicación Angular para la gestión de productos con funcionalidades CRUD completas.
 
-## Development server
+## Instalación y Ejecución
 
-To start a local development server, run:
+### Prerrequisitos
+- Node.js (versión 22 o superior)
+- npm
 
+### Instalación
+```bash
+# Clonar el repositorio
+git clone 
+cd frontend-bp
+
+# Instalar dependencias
+npm install
+```
+
+### Ejecutar la aplicación
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación estará disponible en `http://localhost:4200`
 
-## Code scaffolding
+## Pruebas Unitarias
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### Ejecutar todas las pruebas
 ```bash
-ng generate component component-name
+npm test
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+### Ejecutar pruebas con cobertura
 ```bash
-ng generate --help
+npm test -- --coverage
 ```
 
-## Building
-
-To build the project run:
-
+### Ejecutar pruebas en modo watch
 ```bash
-ng build
+npm test -- --watch
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+### Ejecutar pruebas específicas
 ```bash
-ng test
+# Solo pruebas de productos
+npm test -- --testPathPatterns="product"
+
+# Solo pruebas de servicios
+npm test -- --testPathPatterns="service"
 ```
 
-## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
 
-```bash
-ng e2e
-```
+## Tecnologías Utilizadas
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- Angular 20 - Framework principal
+- Jest - Framework de testing
+- RxJS - Manejo de observables
+- Reactive Forms - Formularios reactivos
+- Angular Router - Navegación
 
-## Additional Resources
+## Funcionalidades
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Gestión de Productos
+- Listar productos con paginación
+- Buscar productos por nombre, ID o descripción
+- Crear nuevos productos
+- Editar productos existentes
+- Eliminar productos con confirmación
+- Validación de formularios en tiempo real
+
+### Validaciones
+- ID único (verificación asíncrona)
+- URL válida para logo
+- Fecha de liberación futura
+- Cálculo automático de fecha de reestructuración (1 año después)
+
+## Cobertura de Pruebas
+
+El proyecto incluye pruebas unitarias para:
+
+- Servicios - ProductService (100% cobertura)
+- Componentes - ProductList, ProductCreate, ProductMenu
+- Modelos - Product interface
+- Validadores - URL, fechas, ID único

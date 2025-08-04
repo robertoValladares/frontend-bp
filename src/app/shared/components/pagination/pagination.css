@@ -1,0 +1,17 @@
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    z-index: 1000;
+}
+
+select {
+    padding: 0.3rem;
+}
+
+button {
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+}
